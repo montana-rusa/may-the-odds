@@ -91,7 +91,7 @@ def main() -> None:
         if answer.strip().lower() == "y":
             break
     console.print()
-    game.start_game()
+    game.start_game(tributes, player_tribute)
     
    
 

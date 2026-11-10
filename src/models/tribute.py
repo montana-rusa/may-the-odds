@@ -15,7 +15,7 @@ class Tribute:
     def __str__(self):
          return (
         f"Tribute Name: {self.name}, "
-        f"Status: {self.status}, "
+        f"Alive: {self.alive}, "
         f"Age: {self.age}, "
         f"ID: {self.id}, "
         f"District: {self.district}, "

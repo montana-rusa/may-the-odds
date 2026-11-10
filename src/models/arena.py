@@ -1,12 +1,7 @@
 class Arena:
     def __init__(self) -> None:
-        self.tribute_map = [ 
-         [], [], [], [], [],
-         [], [], [], [], [],
-         [], [], [], [], [],
-         [], [], [], [], [],
-         [], [], [], [], [],
-        ]
+        self.tribute_map = [[[], [], [], [], []] for _ in range(5)]
+        self.center = (len(self.tribute_map) // 2, len(self.tribute_map[0]) // 2)
 
     @property
     def tribute_map(self) -> list[list]:
