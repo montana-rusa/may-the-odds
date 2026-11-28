@@ -16,15 +16,15 @@ class Tribute:
 
     def __str__(self):
         """Return the tribute's attributes and current state as readable text."""
-         return (
-        f"Tribute Name: {self.name}, "
-        f"Alive: {self.alive}, "
-        f"Age: {self.age}, "
-        f"ID: {self.id}, "
-        f"District: {self.district}, "
-        f"Strength: {self.strength}, "
-        f"Personality: {self.personality}, "
-        f"Weapon: {self.weapon}, "
-        f"Position: {self.position}"
-    )
+        return (
+            f"Tribute Name: {self.name}, "
+            f"Alive: {self.alive}, "
+            f"Age: {self.age}, "
+            f"ID: {self.id}, "
+            f"District: {self.district}, "
+            f"Strength: {self.strength}, "
+            f"Personality: {self.personality}, "
+            f"Weapon: {self.weapon}, "
+            f"Position: {self.position}"
+        )
 
