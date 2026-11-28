@@ -1,5 +1,8 @@
 class Tribute:
+    """Store a tribute's identity, attributes, and current game state."""
+
     def __init__(self, name, id, gender, age, district, strength, personality):
+        """Initialize a tribute with stats and default bloodbath state."""
         self.name = name
         self.id = id
         self.gender = gender
@@ -12,6 +15,7 @@ class Tribute:
         self.position = None
 
     def __str__(self):
+        """Return the tribute's attributes and current state as readable text."""
          return (
         f"Tribute Name: {self.name}, "
         f"Alive: {self.alive}, "
