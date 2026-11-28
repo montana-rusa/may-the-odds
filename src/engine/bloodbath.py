@@ -1,13 +1,21 @@
+import json
 import random
 
 from rich.console import Console
 
 from models.arena import Arena
 
+BLOODBATH_MESSAGES_FILE = "data/bloodbath_messages.json"
 WEAPONS = ["bow", "knife", "spear", "sword"]
 
 
+def _load_bloodbath_messages() -> dict[str, list[str]]:
+    with open(BLOODBATH_MESSAGES_FILE, encoding="utf-8") as file:
+        return json.load(file)
+
+
 def _move_tribute(tribute: dict, position: tuple[int, int], arena: Arena) -> None:
+    '''Move a tribute to a new position in the arena.'''
     old_row, old_column = tribute["position"]
     arena.tribute_map[old_row][old_column].remove(tribute)
     tribute["position"] = position
@@ -15,29 +23,62 @@ def _move_tribute(tribute: dict, position: tuple[int, int], arena: Arena) -> Non
     arena.tribute_map[row][column].append(tribute)
 
 
-def _fight(first: dict, second: dict, arena: Arena, console: Console) -> None:
+def _print_run_message(
+    tribute: dict,
+    player_tribute: dict,
+    run_messages: list[str],
+    console: Console,
+) -> None:
+    tribute_name = "you" if tribute is player_tribute else tribute["name"]
+    console.print(random.choice(run_messages).format(tribute=tribute_name))
+
+
+def _fight(
+    first: dict,
+    second: dict,
+    arena: Arena,
+    console: Console,
+    player_tribute: dict,
+    fight_messages: list[str],
+) -> None:
+    '''Simulate a fight between two tributes. The tribute with the higher score wins.'''
     first_score = first["strength"] + random.randint(1, 10)
     second_score = second["strength"] + random.randint(1, 10)
     winner, loser = (first, second) if first_score >= second_score else (second, first)
 
+    # Assign a random weapon to the winner and mark the loser as dead
     winner["weapon"] = random.choice(WEAPONS)
     loser["alive"] = False
+
+    # Remove the loser from the arena's tribute map
     row, column = loser["position"]
     arena.tribute_map[row][column].remove(loser)
-    console.print(f"[bold yellow]{winner['name']}[/bold yellow] defeats {loser['name']} and claims a {winner['weapon']}.")
+    winner_name = "you" if winner is player_tribute else winner["name"]
+    loser_name = "you" if loser is player_tribute else loser["name"]
+    message = random.choice(fight_messages).format(
+        winner=winner_name,
+        loser=loser_name,
+        weapon=winner["weapon"],
+    )
+    console.print(message)
 
 
 def run_bloodbath(
     tributes: list[dict], player_tribute: dict, arena: Arena, console: Console
 ) -> None:
+    '''Run the bloodbath phase of the game. Tributes gather at the Cornucopia and either fight or run.'''
+    messages = _load_bloodbath_messages()
     center = arena.center
     center_row, center_column = center
+
+    # Initialize the tribute map with empty lists and place all tributes at the center
     arena.tribute_map = [[[] for _ in row] for row in arena.tribute_map]
     for tribute in tributes:
         tribute["position"] = center
         tribute["alive"] = True
         arena.tribute_map[center_row][center_column].append(tribute)
 
+    # Prompt the player to choose to run or fight for a weapon
     console.print("The tributes gather at the Cornucopia. Do you run or fight for a weapon?")
     while True:
         action = console.input("[bold]Choose [yellow]run[/yellow] or [yellow]fight[/yellow]: [/bold]").strip().lower()
@@ -54,12 +95,19 @@ def run_bloodbath(
             (center_row + row_offset, center_column + column_offset),
             arena,
         )
-        console.print("You run from the Cornucopia without a weapon.")
+        _print_run_message(player_tribute, player_tribute, messages["runs"], console)
     else:
         opponents = [tribute for tribute in tributes if tribute is not player_tribute]
         if opponents:
             opponent = random.choice(opponents)
-            _fight(player_tribute, opponent, arena, console)
+            _fight(
+                player_tribute,
+                opponent,
+                arena,
+                console,
+                player_tribute,
+                messages["fights"],
+            )
             processed.add(id(opponent))
         else:
             console.print("There is no one to fight, so you leave without a weapon.")
@@ -80,9 +128,17 @@ def run_bloodbath(
                 (center_row + row_offset, center_column + column_offset),
                 arena,
             )
+            _print_run_message(tribute, player_tribute, messages["runs"], console)
             processed.add(id(tribute))
             continue
 
         opponent = random.choice(opponents)
-        _fight(tribute, opponent, arena, console)
+        _fight(
+            tribute,
+            opponent,
+            arena,
+            console,
+            player_tribute,
+            messages["fights"],
+        )
         processed.update((id(tribute), id(opponent)))

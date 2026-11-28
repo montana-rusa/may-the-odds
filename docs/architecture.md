@@ -11,6 +11,7 @@ through a small engine. The current implemented game phase is the bloodbath.
 ```text
 .
 ├── data/
+│   ├── bloodbath_messages.json
 │   └── tributes.json
 ├── docs/
 │   └── architecture.md
@@ -57,7 +58,8 @@ location, but no test files are currently tracked.
   starts the bloodbath.
 - `src/engine/bloodbath.py` initializes tribute state and arena positions,
   prompts the player to run or fight, and resolves bloodbath movement and
-  fights.
+  fights. It selects a random narration template from
+  `data/bloodbath_messages.json` for each run or fight.
 - `src/engine/phases.py` is currently empty. It is not yet part of the
   implemented game flow.
 
@@ -76,6 +78,8 @@ JSON-loading path.
 - `data/tributes.json` contains the roster consumed by `src/main.py`. Each
   record includes identity and stats as well as mutable game fields such as
   `alive`, `weapon`, and `position`.
+- `data/bloodbath_messages.json` stores the narration templates for running
+  and fighting during the bloodbath.
 
 ### Build and distribution metadata
 

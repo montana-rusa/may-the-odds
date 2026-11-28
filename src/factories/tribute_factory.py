@@ -13,7 +13,7 @@ NAME_METHOD = {
     "male": "first_name_male",
 }
 
-#tributes = [name, id, gender, age, district, speed, strength, personality]
+#tributes = [name, id, gender, age, district, strength, personality]
 
 def create_tributes():
     tributes = []
@@ -27,7 +27,6 @@ def create_tributes():
             district=math.ceil(id / 2),
 
             #TODO change this to point-based system instead of random
-            speed=random.randint(1, 10),
             strength=random.randint(1, 10),
             personality=random.randint(1, 10)
         )

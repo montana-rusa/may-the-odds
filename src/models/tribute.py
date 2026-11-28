@@ -1,11 +1,10 @@
 class Tribute:
-    def __init__(self, name, id, gender, age, district, speed, strength, personality):
+    def __init__(self, name, id, gender, age, district, strength, personality):
         self.name = name
         self.id = id
         self.gender = gender
         self.district = district
         self.age = age
-        self.speed = speed
         self.strength = strength
         self.personality = personality
         self.alive = True
@@ -19,7 +18,6 @@ class Tribute:
         f"Age: {self.age}, "
         f"ID: {self.id}, "
         f"District: {self.district}, "
-        f"Speed: {self.speed}, "
         f"Strength: {self.strength}, "
         f"Personality: {self.personality}, "
         f"Weapon: {self.weapon}, "
