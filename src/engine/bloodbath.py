@@ -2,6 +2,7 @@ import json
 import random
 
 from rich.console import Console
+from rich.markup import escape
 
 from models.arena import Arena
 
@@ -23,6 +24,11 @@ def _move_tribute(tribute: dict, position: tuple[int, int], arena: Arena) -> Non
     arena.tribute_map[row][column].append(tribute)
 
 
+def _highlight_name(name: str, alive: bool) -> str:
+    color = "green" if alive else "red"
+    return f"[{color}]{escape(name)}[/{color}]"
+
+
 def _print_run_message(
     tribute: dict,
     player_tribute: dict,
@@ -30,7 +36,11 @@ def _print_run_message(
     console: Console,
 ) -> None:
     tribute_name = "you" if tribute is player_tribute else tribute["name"]
-    console.print(random.choice(run_messages).format(tribute=tribute_name))
+    console.print(
+        random.choice(run_messages).format(
+            tribute=_highlight_name(tribute_name, tribute["alive"])
+        )
+    )
 
 
 def _fight(
@@ -56,8 +66,8 @@ def _fight(
     winner_name = "you" if winner is player_tribute else winner["name"]
     loser_name = "you" if loser is player_tribute else loser["name"]
     message = random.choice(fight_messages).format(
-        winner=winner_name,
-        loser=loser_name,
+        winner=_highlight_name(winner_name, winner["alive"]),
+        loser=_highlight_name(loser_name, loser["alive"]),
         weapon=winner["weapon"],
     )
     console.print(message)
