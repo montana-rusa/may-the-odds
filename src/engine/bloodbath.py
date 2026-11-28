@@ -1,5 +1,6 @@
 import json
 import random
+import re
 
 from rich.console import Console
 from rich.markup import escape
@@ -7,7 +8,7 @@ from rich.markup import escape
 from models.arena import Arena
 
 BLOODBATH_MESSAGES_FILE = "data/bloodbath_messages.json"
-WEAPONS = ["bow", "knife", "spear", "sword"]
+WEAPONS = ["knife", "spear", "sword"]
 
 
 def _load_bloodbath_messages() -> dict[str, list[str]]:
@@ -29,18 +30,71 @@ def _highlight_name(name: str, alive: bool) -> str:
     return f"[{color}]{escape(name)}[/{color}]"
 
 
+def _capitalize_message(message: str) -> str:
+    return re.sub(
+        r"^(\s*(?:\[[^\]]+\]\s*)*)([a-z])",
+        lambda match: f"{match.group(1)}{match.group(2).upper()}",
+        message,
+        count=1,
+    )
+
+
+def _narration_fields(
+    tribute: dict,
+    player_tribute: dict,
+    role: str,
+) -> dict[str, str]:
+    """Build styled name, pronoun, and verb-form fields for a message template."""
+    if tribute is player_tribute:
+        pronouns = {
+            "subject": "you",
+            "object": "you",
+            "possessive": "your",
+            "be": "are",
+            "verb_s": "",
+        }
+    elif tribute["gender"] == "male":
+        pronouns = {
+            "subject": "he",
+            "object": "him",
+            "possessive": "his",
+            "be": "is",
+            "verb_s": "s",
+        }
+    elif tribute["gender"] == "female":
+        pronouns = {
+            "subject": "she",
+            "object": "her",
+            "possessive": "her",
+            "be": "is",
+            "verb_s": "s",
+        }
+    else:
+        raise ValueError(f"Unsupported tribute gender: {tribute['gender']!r}")
+
+    is_player = tribute is player_tribute
+    fields = {
+        role: (
+            _highlight_name("you", tribute["alive"])
+            if is_player
+            else _highlight_name(tribute["name"], tribute["alive"])
+        ),
+    }
+    fields.update(
+        {f"{role}_{key}": value for key, value in pronouns.items()}
+    )
+    return fields
+
+
 def _print_run_message(
     tribute: dict,
     player_tribute: dict,
     run_messages: list[str],
     console: Console,
 ) -> None:
-    tribute_name = "you" if tribute is player_tribute else tribute["name"]
-    console.print(
-        random.choice(run_messages).format(
-            tribute=_highlight_name(tribute_name, tribute["alive"])
-        )
-    )
+    fields = _narration_fields(tribute, player_tribute, "tribute")
+    message = random.choice(run_messages).format(**fields)
+    console.print(_capitalize_message(message))
 
 
 def _fight(
@@ -63,14 +117,11 @@ def _fight(
     # Remove the loser from the arena's tribute map
     row, column = loser["position"]
     arena.tribute_map[row][column].remove(loser)
-    winner_name = "you" if winner is player_tribute else winner["name"]
-    loser_name = "you" if loser is player_tribute else loser["name"]
-    message = random.choice(fight_messages).format(
-        winner=_highlight_name(winner_name, winner["alive"]),
-        loser=_highlight_name(loser_name, loser["alive"]),
-        weapon=winner["weapon"],
-    )
-    console.print(message)
+    fields = _narration_fields(winner, player_tribute, "winner")
+    fields.update(_narration_fields(loser, player_tribute, "loser"))
+    fields["weapon"] = f"[yellow]{escape(winner['weapon'])}[/yellow]"
+    message = random.choice(fight_messages).format(**fields)
+    console.print(_capitalize_message(message))
 
 
 def run_bloodbath(

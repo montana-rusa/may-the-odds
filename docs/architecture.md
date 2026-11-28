@@ -79,7 +79,10 @@ JSON-loading path.
   record includes identity and stats as well as mutable game fields such as
   `alive`, `weapon`, and `position`.
 - `data/bloodbath_messages.json` stores the narration templates for running
-  and fighting during the bloodbath.
+  and fighting during the bloodbath. Templates can use fields such as
+  `{winner_subject}`, `{loser_object}`, `{tribute_possessive}`, `*_be`, and
+  `*_verb_s`. The player's forms use second person; other tributes use
+  `he`/`him`/`his` or `she`/`her`/`her`, with matching verb forms.
 
 ### Build and distribution metadata
 

@@ -1,14 +1,13 @@
 {
   "fights": [
-    "Victory goes to {winner} after a fierce clash with {loser}; a {weapon} is claimed.",
-    "The struggle between {winner} and {loser} ends with victory for {winner} and a {weapon} in the victor's hands.",
-    "After a hard-fought encounter with {loser}, victory belongs to {winner}; the prize is a {weapon}.",
-    "A tense clash ends in victory for {winner} over {loser}, with a {weapon} claimed from the Cornucopia."
+    "{winner} find{winner_verb_s} a {weapon}, cutting the throat of {loser} with it moments later.",
+    "After strangling {loser} in a bloody brawl, {winner} retrieve{winner_verb_s} a {weapon} from the body.",
+    "{winner} find{winner_verb_s} a {weapon} and throws it at {loser}, killing them instantly.",
+    "{winner} find{winner_verb_s} a {weapon} at the same time as {loser}, killing them with it in the ensuing struggle."
   ],
   "runs": [
-    "A quick dash carries {tribute} away from the Cornucopia and toward cover, leaving the weapons behind.",
-    "One swift retreat puts {tribute} beyond the Cornucopia and clear of the first clash, but empty-handed.",
-    "A sudden escape takes {tribute} out of the scramble and toward a safer patch of the arena.",
-    "The scramble sends {tribute} racing away from the Cornucopia, with no weapon in hand."
-  ]
-}
+    "{tribute} flees from the Cornucopia, heart thundering in {tribute_possessive} chest.",
+    "Initially paralyzed with fear, {tribute} run{tribute_verb_s} away after hearing the screams",
+    "{tribute} head{tribute_verb_s} away from the Cornucopia, hoping to find a safe place to hide."
+  ]}
+
