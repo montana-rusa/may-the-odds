@@ -1,3 +1,5 @@
+"""Generate randomized tribute records and write them to the roster JSON."""
+
 import json
 import math
 import random
@@ -16,6 +18,7 @@ NAME_METHOD = {
 #tributes = [name, id, gender, age, district, strength, personality]
 
 def create_tributes():
+    """Create 24 tributes with generated names, stats, and district assignments."""
     tributes = []
     for id in range(1, 25):
         gender = "female" if id % 2 == 0 else "male"
@@ -35,6 +38,7 @@ def create_tributes():
     return tributes
 
 def write_tributes_to_json(tributes):
+    """Serialize tribute objects to the configured JSON roster file."""
     with open(tributes_file, "w") as f:
         json.dump([tribute.__dict__ for tribute in tributes], f, indent=2)
 

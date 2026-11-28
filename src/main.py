@@ -66,6 +66,7 @@ def display_tributes(tributes: list[dict], console: Console, per_row: int = 4) -
     console.print(grid)
 
 def main() -> None:
+    '''Show the reaping, assign the player a tribute, and start the game.'''
     console = Console()
     tributes = load_tributes()
     game = Game()
