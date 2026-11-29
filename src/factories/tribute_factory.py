@@ -6,7 +6,7 @@ import random
 
 from faker import Faker
 
-from ..models.tribute import Tribute
+from models.tribute import Tribute
 
 tributes_file = "data/tributes.json"
 
@@ -42,6 +42,6 @@ def write_tributes_to_json(tributes):
     with open(tributes_file, "w") as f:
         json.dump([tribute.__dict__ for tribute in tributes], f, indent=2)
 
-create_tributes()
-write_tributes_to_json(create_tributes())
+if __name__ == "__main__":
+    write_tributes_to_json(create_tributes())
 

@@ -16,6 +16,7 @@ from rich.panel import Panel
 from rich.table import Table
 
 from engine.game import Game
+from factories.tribute_factory import create_tributes, write_tributes_to_json
 
 TRIBUTES_FILE = "data\\tributes.json"
 
@@ -68,6 +69,7 @@ def display_tributes(tributes: list[dict], console: Console, per_row: int = 4) -
 def main() -> None:
     '''Show the reaping, assign the player a tribute, and start the game.'''
     console = Console()
+    write_tributes_to_json(create_tributes())
     tributes = load_tributes()
     game = Game()
 
