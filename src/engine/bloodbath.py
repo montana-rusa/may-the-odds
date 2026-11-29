@@ -12,6 +12,7 @@ WEAPONS = ["knife", "spear", "sword"]
 
 
 def _load_bloodbath_messages() -> dict[str, list[str]]:
+    '''Load bloodbath messages from the JSON file.'''
     with open(BLOODBATH_MESSAGES_FILE, encoding="utf-8") as file:
         return json.load(file)
 
@@ -26,11 +27,13 @@ def _move_tribute(tribute: dict, position: tuple[int, int], arena: Arena) -> Non
 
 
 def _highlight_name(name: str, alive: bool) -> str:
+    '''Return the tribute's name styled in green if alive, or red if dead.'''
     color = "green" if alive else "red"
     return f"[{color}]{escape(name)}[/{color}]"
 
 
 def _capitalize_message(message: str) -> str:
+    '''Capitalize the first letter of bloodbath messages, ignoring any leading markup.'''
     return re.sub(
         r"^(\s*(?:\[[^\]]+\]\s*)*)([a-z])",
         lambda match: f"{match.group(1)}{match.group(2).upper()}",
@@ -72,6 +75,7 @@ def _narration_fields(
     else:
         raise ValueError(f"Unsupported tribute gender: {tribute['gender']!r}")
 
+    # Determine if the tribute is the player tribute for highlighting purposes
     is_player = tribute is player_tribute
     fields = {
         role: (
@@ -92,6 +96,7 @@ def _print_run_message(
     run_messages: list[str],
     console: Console,
 ) -> None:
+    '''Print a message indicating that a tribute has run away from the Cornucopia.'''
     fields = _narration_fields(tribute, player_tribute, "tribute")
     message = random.choice(run_messages).format(**fields)
     console.print(_capitalize_message(message))
@@ -147,6 +152,7 @@ def run_bloodbath(
             break
         console.print("Please choose run or fight.")
 
+    # move the player tribute and process their action
     processed = {id(player_tribute)}
     if action == "run":
         offsets = [(row, column) for row in (-1, 0, 1) for column in (-1, 0, 1) if (row, column) != (0, 0)]
@@ -171,8 +177,10 @@ def run_bloodbath(
             )
             processed.add(id(opponent))
         else:
+            #TODO: return an error message in this case
             console.print("There is no one to fight, so you leave without a weapon.")
 
+    # Process the remaining tributes in random order
     for tribute in random.sample(tributes, len(tributes)):
         if id(tribute) in processed or not tribute["alive"] or tribute["position"] != center:
             continue
@@ -180,6 +188,7 @@ def run_bloodbath(
             other for other in arena.tribute_map[center_row][center_column]
             if other is not tribute and id(other) not in processed
         ]
+        # Triggers if the tribute chooses to run or if there are no opponents left to fight
         if random.choice(("run", "fight")) == "run" or not opponents:
             row_offset, column_offset = random.choice(
                 [(row, column) for row in (-1, 0, 1) for column in (-1, 0, 1) if (row, column) != (0, 0)]
@@ -192,7 +201,6 @@ def run_bloodbath(
             _print_run_message(tribute, player_tribute, messages["runs"], console)
             processed.add(id(tribute))
             continue
-
         opponent = random.choice(opponents)
         _fight(
             tribute,

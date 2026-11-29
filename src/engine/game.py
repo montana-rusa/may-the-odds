@@ -19,5 +19,7 @@ class Game:
         self.console.print()
         self.console.rule("[bold red]THE BLOODBATH[/bold red]")
         self.console.print()
+
+        # Run the bloodbath phase of the game
         run_bloodbath(tributes, player_tribute, self.arena, self.console)
 

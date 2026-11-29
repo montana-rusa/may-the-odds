@@ -2,12 +2,12 @@
   "fights": [
     "{winner} find{winner_verb_s} a {weapon}, cutting the throat of {loser} with it moments later.",
     "After strangling {loser} in a bloody brawl, {winner} retrieve{winner_verb_s} a {weapon} from the body.",
-    "{winner} find{winner_verb_s} a {weapon} and throws it at {loser}, killing them instantly.",
-    "{winner} find{winner_verb_s} a {weapon} at the same time as {loser}, killing them with it in the ensuing struggle."
+    "{winner} find{winner_verb_s} a {weapon} and throws it at {loser}, killing {loser_object} instantly.",
+    "{winner} find{winner_verb_s} a {weapon} at the same time as {loser}, killing {loser_object} in the ensuing struggle."
   ],
   "runs": [
-    "{tribute} flees from the Cornucopia, heart thundering in {tribute_possessive} chest.",
-    "Initially paralyzed with fear, {tribute} run{tribute_verb_s} away after hearing the screams",
+    "{tribute} flee{tribute_verb_s} from the Cornucopia, heart thundering in {tribute_possessive} chest.",
+    "Initially paralyzed with fear, {tribute} run{tribute_verb_s} away after hearing the screams.",
     "{tribute} head{tribute_verb_s} away from the Cornucopia, hoping to find a safe place to hide."
   ]}
 
