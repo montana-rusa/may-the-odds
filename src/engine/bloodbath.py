@@ -4,6 +4,7 @@ import re
 
 from rich.console import Console
 from rich.markup import escape
+from rich.table import Table
 
 from models.arena import Arena
 
@@ -151,6 +152,7 @@ def run_bloodbath(
         if action in ("run", "fight"):
             break
         console.print("Please choose run or fight.")
+    console.print("")
 
     # move the player tribute and process their action
     processed = {id(player_tribute)}
@@ -211,3 +213,37 @@ def run_bloodbath(
             messages["fights"],
         )
         processed.update((id(tribute), id(opponent)))
+
+    # After all tributes have acted, print a summary of deaths and optionally display the arena map
+    dead_tributes = [tribute for tribute in tributes if not tribute["alive"]]
+    if dead_tributes:
+        cannon_count = len(dead_tributes)
+        cannon_message = (
+            "At the end of the bloodbath, 1 cannon fires."
+            if cannon_count == 1
+            else f"At the end of the bloodbath, {cannon_count} cannons fire."
+        )
+        console.print()
+        console.print(f"\n[bold red]{cannon_message}[/bold red]")
+
+        table = Table()
+        table.add_column("Tribute")
+        table.add_column("Gender")
+        table.add_column("District")
+        for tribute in dead_tributes:
+            table.add_row(
+                escape(tribute["name"]),
+                tribute["gender"],
+                f"District {tribute['district']}",
+            )
+        console.print(table)
+    else:
+        console.print()
+        console.print("[bold red]no cannons[/bold red]")
+
+    show_map = console.input(
+        "[bold]Would you like to see the tribute arena map? (Y/N): "
+    )
+    console.print()
+    if show_map.strip().casefold() == "y":
+        arena.print_map(console)
