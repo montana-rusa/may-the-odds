@@ -6,3 +6,4 @@ rich
 pytest
 ruff
 mypy
+pytest-coverage
