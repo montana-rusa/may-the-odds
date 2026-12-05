@@ -247,3 +247,9 @@ def run_bloodbath(
     console.print()
     if show_map.strip().casefold() == "y":
         arena.print_map(console)
+
+    while True:
+        answer = console.input("[bold]Type [yellow]Y[/yellow] and press [yellow]Enter[/yellow] to continue: [/bold]")
+        if answer.strip().lower() == "y":
+            break
+    console.print()

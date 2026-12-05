@@ -4,6 +4,7 @@ from rich.console import Console
 
 from models.arena import Arena
 from engine.bloodbath import run_bloodbath
+from engine.day import run_day
 
 
 class Game:
@@ -22,4 +23,10 @@ class Game:
 
         # Run the bloodbath phase of the game
         run_bloodbath(tributes, player_tribute, self.arena, self.console)
+
+        self.console.print()
+        self.console.rule("[bold red]THE DAY[/bold red]")
+        self.console.print()
+
+        run_day(tributes, player_tribute, self.arena, self.console)
 
