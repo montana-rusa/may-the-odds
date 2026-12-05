@@ -25,7 +25,7 @@ class Game:
         run_bloodbath(tributes, player_tribute, self.arena, self.console)
 
         self.console.print()
-        self.console.rule("[bold red]THE DAY[/bold red]")
+        self.console.rule("[bold red]DAY 1[/bold red]")
         self.console.print()
 
         run_day(tributes, player_tribute, self.arena, self.console)

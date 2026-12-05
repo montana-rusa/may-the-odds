@@ -2,19 +2,19 @@
   "moves": [
     "{tribute} head{tribute_verb_s} {direction}, uneasy as fog swallows the trail.",
     "{tribute} follow{tribute_verb_s} a river {direction}, grateful for the source of water.",
-    "{tribute} trudge{tribute_verb_s} {direction}, depressed by the likelihood of their impending death.",
+    "{tribute} trudge{tribute_verb_s} {direction}, depressed by the likelihood of {tribute_possessive} impending death.",
     "{tribute} make{tribute_verb_s} {tribute_possessive} way {direction}, nervous as distant cries echo through the trees."
   ],
   "fights_without_weapons": [
-    "{winner} slam{winner_verb_s} {loser} against a boulder, killing {loser_object} in the struggle.",
+    "{winner} slam{winner_verb_s} {loser} against a boulder, killing {loser_object} in the ensuing struggle.",
     "{winner} choke{winner_verb_s} {loser} until {loser_subject} stop{loser_verb_s} breathing.",
-    "{winner} shoves{winner_verb_s} {loser} to the ground and beat{winner_verb_s} {loser_object} to death.",
+    "{winner} shove{winner_verb_s} {loser} to the ground and beat{winner_verb_s} {loser_object} to death.",
     "{winner} find{winner_verb_s} a nearby tree branch and impale{winner_verb_s} {loser} with it."
   ],
   "fights_with_weapons": [
     "{winner} impale{winner_verb_s} {loser} with a {weapon}, killing {loser_object}.",
-    "{winner} slash{winner_verb_s} {loser} with a {weapon}, leaving {loser} dead in the grass.",
+    "{winner} stab{winner_verb_s} {loser} with a {weapon}, leaving {loser_object} dead in the grass.",
     "{winner} hurl{winner_verb_s} a {weapon} at {loser}, killing {loser_object} before {loser_subject} can flee.",
-    "{winner} ambush{winner_verb_s} {loser} and stabs{winner_verb_s} with a {weapon}."
+    "{winner} surprise{winner_verb_s} {loser} and stab{winner_verb_s} {loser_object} with a {weapon}."
   ]}
 

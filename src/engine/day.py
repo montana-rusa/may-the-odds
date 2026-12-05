@@ -11,7 +11,6 @@ from models.arena import Arena
 DAY_MESSAGES_FILE = "data/day_messages.json"
 DAYS_MESSAGES_FILE = DAY_MESSAGES_FILE
 
-
 def _load_day_messages() -> dict[str, list[str]]:
     """Load the day-phase narration templates."""
     with open(DAY_MESSAGES_FILE, encoding="utf-8") as file:
@@ -185,11 +184,12 @@ def run_day(
     alive_at_start = {id(tribute) for tribute in alive_tributes}
 
     processed = {id(player_tribute)}
-    console.print("The day begins.")
+    console.print("The day begins.\n")
+
 
     opponents = _tributes_on_tile(player_tribute, arena)
     if opponents and random.choice((True, False)):
-        console.print("[bold yellow]Before you can move, you spot another tribute![/bold yellow]")
+        console.print("Before you can move, you spot another tribute!")
         opponent = random.choice(opponents)
         _fight(
             player_tribute,
@@ -207,11 +207,12 @@ def run_day(
             directions = ", ".join(valid_directions)
             while True:
                 direction = console.input(
-                    f"[bold]Choose a direction ({directions}): [/bold]"
+                    f"[bold]Seeing no one nearby, you choose a new direction to travel in ({directions}): [/bold]"
                 ).strip().lower()
                 if direction in valid_directions:
                     break
                 console.print(f"Please choose one of: {directions}.")
+            console.print()
             _move_tribute(player_tribute, valid_directions[direction], arena)
             _print_move_message(
                 player_tribute,
