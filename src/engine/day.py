@@ -114,13 +114,14 @@ def _valid_moves(position: tuple[int, int], arena: Arena) -> list[tuple[tuple[in
 def _tributes_on_tile(
     tribute: dict,
     arena: Arena,
+    processed: set[int],
 ) -> list[dict]:
-    """Return other living tributes currently sharing the tribute's tile."""
+    """Return unprocessed living tributes sharing the tribute's tile."""
     row, column = tribute["position"]
     return [
         other
         for other in arena.tribute_map[row][column]
-        if other is not tribute and other["alive"]
+        if other is not tribute and other["alive"] and id(other) not in processed
     ]
 
 
@@ -183,11 +184,10 @@ def run_day(
 
     alive_at_start = {id(tribute) for tribute in alive_tributes}
 
-    processed = {id(player_tribute)}
+    processed: set[int] = set()
     console.print("The day begins.\n")
 
-
-    opponents = _tributes_on_tile(player_tribute, arena)
+    opponents = _tributes_on_tile(player_tribute, arena, processed)
     if opponents and random.choice((True, False)):
         console.print("Before you can move, you spot another tribute!")
         opponent = random.choice(opponents)
@@ -199,7 +199,7 @@ def run_day(
             player_tribute,
             messages,
         )
-        processed.add(id(opponent))
+        processed.update((id(player_tribute), id(opponent)))
     elif player_tribute["alive"]:
         moves = _valid_moves(player_tribute["position"], arena)
         if moves:
@@ -221,12 +221,17 @@ def run_day(
                 messages["moves"],
                 console,
             )
+            processed.add(id(player_tribute))
 
     for tribute in random.sample(alive_tributes, len(alive_tributes)):
-        if id(tribute) in processed or not tribute["alive"]:
+        if (
+            tribute is player_tribute
+            or id(tribute) in processed
+            or not tribute["alive"]
+        ):
             continue
 
-        opponents = _tributes_on_tile(tribute, arena)
+        opponents = _tributes_on_tile(tribute, arena, processed)
         if opponents and random.choice((True, False)):
             opponent = random.choice(opponents)
             _fight(
@@ -251,6 +256,7 @@ def run_day(
                 messages["moves"],
                 console,
             )
+            processed.add(id(tribute))
 
     dead_this_phase = [
         tribute
