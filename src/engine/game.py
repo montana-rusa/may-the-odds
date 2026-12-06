@@ -5,6 +5,7 @@ from rich.console import Console
 from models.arena import Arena
 from engine.bloodbath import run_bloodbath
 from engine.day import run_day
+from engine.night import run_night
 
 
 class Game:
@@ -29,4 +30,10 @@ class Game:
         self.console.print()
 
         run_day(tributes, player_tribute, self.arena, self.console)
+
+        self.console.print()
+        self.console.rule("[bold red]NIGHT 1[/bold red]")
+        self.console.print()
+
+        run_night(tributes, player_tribute, self.arena, self.console)
 
