@@ -2,7 +2,7 @@
   "moves": [
     "{tribute} move{tribute_verb_s} {direction} under the cover of darkness.",
     "{tribute} creep{tribute_verb_s} {direction}, searching for a hidden place to rest.",
-    "{tribute} heads {direction} and find{tribute_verb_s} a sheltered spot  for the night.",
+    "{tribute} head{tribute_verb_s} {direction} and find{tribute_verb_s} a sheltered spot for the night.",
     "{tribute} travel{tribute_verb_s} {direction}, listening nervously for sounds in the dark."
   ],
   "fights_without_weapons": [
@@ -12,7 +12,7 @@
   ],
   "fights_with_weapons": [
     "{winner} hunt{winner_verb_s} {loser} with a {weapon} and kills {loser_object} in the cover of darkness.",
-    "{winner} stab{winner_verb_s} {loser} with a {weapon} in their sleep",
+    "{winner} stab{winner_verb_s} {loser} with a {weapon} in {loser_possessive} sleep",
     "{winner} hurl{winner_verb_s} a {weapon} at {loser}, leaving {loser_object} dead beneath the stars."
   ]
 }
