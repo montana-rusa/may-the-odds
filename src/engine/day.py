@@ -292,7 +292,7 @@ def run_day(
             )
         console.print(table)
     else:
-        console.print("[bold red]no cannons[/bold red]")
+        console.print("[bold red]The day is silent. No cannons fire.[/bold red]")
 
     show_map = console.input(
         "[bold]Would you like to see the tribute arena map? (Y/N): "

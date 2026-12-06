@@ -286,7 +286,7 @@ def run_night(
             )
         console.print(table)
     else:
-        console.print("[bold red]no cannons[/bold red]")
+        console.print("[bold red]The night is silent. No cannons fire.[/bold red]")
 
     show_map = console.input(
         "[bold]Would you like to see the tribute arena map? (Y/N): "
